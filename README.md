@@ -1,4 +1,7 @@
-# Improved lower bounds for DNA codes with constant GC-content, lengths 20–28 (2026-12-14)
+# Improved lower bounds for DNA codes with constant GC-content, lengths 18–29 (2026-12-14)
+
+Fifteen codes in all: seven for A4^GC (below) and eight for the reverse-complement table A4^GC,RC
+([second section](#reverse-complement-codes-a4gcrc)).
 
 A4^GC(n,d,w) is the largest number of words of length n over {A,C,G,T} such that every word has exactly
 w letters from {C,G}, and any two words differ in at least d positions (Hamming distance). Here w = floor(n/2).
@@ -55,6 +58,29 @@ at position i to position a·i + b.
 The 80-word code for (20,14) is maximal: an exhaustive search over all 1.9·10^11 words of length 20 with GC-content 10
 (`check/dna_extend.c`) finds no word that can be added.
 
+## Reverse-complement codes (A4^GC,RC)
+A4^GC,RC(n,d,w) has one more condition: d(x, rc(y)) ≥ d for all codewords x and y, including x = y. Here rc is the
+reverse complement: reverse the word and swap A↔T, C↔G. This keeps strands from pairing with the wrong partner.
+
+| parameters (n,d,w) | best value found in the literature | new | multiplier | orbit representatives (orbit size) |
+|---|---|---|---|---|
+| A4^GC,RC(18,12,9)  | 49 | **54** | 17 | GGATCGCGCTAGGAAAAA (18), GTGGGACTTGACGACTAT (36) |
+| A4^GC,RC(19,13,9)  | 39 | **57** | 4  | GGACGGCTCAAGTGTTAAA (57) |
+| A4^GC,RC(20,14,10) | 33 | **40** | 19 | GGAATCTGCACCACGTCTAA (20), GTGCCAACCGTGATCTTCTA (20) |
+| A4^GC,RC(22,15,11) | 36 | **44** | 1  | GCAAGGGCTGAGAGGTGATTAT (22), CTGGACGAACGAGACACCTAAA (22) |
+| A4^GC,RC(22,16,11) | 20 | **22** | 1  | CCGTTGTAGATCTCGCCTCATT (22) |
+| A4^GC,RC(26,17,13) | 67 | **78** | 3  | GATCCCGCCGATTGCGTTTCACTTTT (78) |
+| A4^GC,RC(28,19,14) | 50 | **56** | 1  | CTACCCGTTCTGGATGTGCCACTGAATT (28), CACCTTGCGCTAAGACGGGACAAACAAT (28) |
+| A4^GC,RC(29,21,14) | 24 | **29** | 1  | CGCACTCCAGACGTAGCTGAACGATAATA (29) |
+
+The group is only the position maps i → a·i + b (mod n), with no letter maps. Multiplier 1 means cyclic shifts only.
+The previous best is the largest value in the Gaborit–King table (n ≤ 20), Montemanni–Smith–Koul 2014 Table 2,
+Aboluion 2011 Tables 10.68 and 10.72, and the survey arXiv:1607.00266 Table XIII. The files are
+`codes/GCRC_n<n>_d<d>_w<w>_M<size>.txt`. Check them with the extra argument `rc`:
+
+    ./dna_check codes/GCRC_n19_d13_w9_M57.txt 13 9 rc
+    OK: 57 words, length 19, GC 9, min distance 13 >= 13, reverse-complement condition holds
+
 ## Verification
 `check/dna_check.c` is a short stand-alone checker (it does not share code with the search). It checks word length,
 the alphabet, GC-content, that the words are distinct, and every pairwise distance.
@@ -63,7 +89,7 @@ the alphabet, GC-content, that the words are distinct, and every pairwise distan
     ./dna_check codes/GC_n20_d14_w10_M80.txt 14 10
     OK: 80 words, length 20, GC 10, min distance 14 >= 14
 
-The checker prints the same OK line for each of the seven files.
+The checker prints an OK line for each of the fifteen files (add `rc` for the GCRC files).
 
 ## How they were found
 `search/dna_orbit_clique.c` (C with OpenMP) does three things:
@@ -76,6 +102,7 @@ This is the same idea as in owhs/DNA_GC_codes_2026, applied to lengths 20–30. 
 2 minutes on a 6-core desktop.
 
     dna_orbit_clique -n 26 -d 17 -a 3 -comp -ls 300 -samp 25 -maxorb 6000 -time 12
+    dna_orbit_clique -n 19 -d 13 -rc -a 4 -ls 300 -samp 12 -maxorb 5000 -time 8
 
 The search is randomised, so a rerun may find a different code of the same or a different size.
 

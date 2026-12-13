@@ -16,13 +16,20 @@ for seven parameter sets:
 | A4^GC(26,19,13) | 40  | Montemanni–Smith–Koul (2014), Table 1 | **52** |
 | A4^GC(28,19,14) | 126 | Aboluion (2011), Table 10.66 (a d = 20 code); MSK 2014 has 100 | **168** |
 
-Literature checked:
+The "previous best" column takes the largest value we found in any source. For (21,14) and (28,19) this is a
+value from the thesis's linear-code table (Table 10.66). The thesis's own summary of best known values (Table 10.70,
+maximised over all GC-contents w) gives smaller numbers: 86 for (21,14) and 100 for (28,19).
+
+Literature checked (December 2026):
 - P. Gaborit and O. D. King, tables at http://rambutan.umassmed.edu/king/dnacodes.html (last updated 2010-06-23), n ≤ 20.
 - R. Montemanni, D. H. Smith, N. Koul, "Three metaheuristics for the construction of constant GC-content DNA codes",
   Lecture Notes in Management Science 6 (2014) 167–175, Tables 1–2 (n ≤ 30), and the code archive DNA09.zip.
-- N. Aboluion, PhD thesis, University of Glamorgan (2011), Tables 10.65–10.68 (linear constructions, n ≤ 30).
-- owhs/DNA_GC_codes_2026 (October 2026, n ≤ 16), and later papers we found with other constraints (edit distance,
-  bounded GC-content), which are not comparable.
+- N. Aboluion, PhD thesis, University of Glamorgan (2011), Tables 10.25–10.28, 10.59–10.72 (n ≤ 30). The thesis
+  covers the results of D. H. Smith, S. Perkins, N. Aboluion, R. Montemanni, Discrete Math. 311 (2011) 1207–1219.
+- Codes with the reverse-complement constraint as well, which are also valid here: survey arXiv:1607.00266,
+  Table XIII (n ≤ 36), and arXiv:2108.02033. All of their values at these parameters are far smaller.
+- arXiv:2409.06519 (2024; d ≤ 8 only), arXiv:2403.11551 (2024; n ≥ 80), arXiv:1505.06262 (edit distance),
+  owhs/DNA_GC_codes_2026 (October 2026; n ≤ 16).
 
 If you know of a larger code for any of these parameters, please open an issue.
 
